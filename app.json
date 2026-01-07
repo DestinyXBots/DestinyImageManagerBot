@@ -1,0 +1,39 @@
+{
+  "name": "Destiny-Image-Manager",
+  "description": "Destiny Image Manager Bot - Upload photos and documents to cloud storage (ImgBB/Envs.sh) and create instant-view posts on Graph.org. Features multiple API key rotation and support for all file types.",
+  "logo": "https://telegra.ph/file/8dd1b1ea055925a6a4848.jpg",
+  "keywords": [
+    "telegram",
+    "Python",
+    "Graph.org",
+    "bot",
+    "uploader",
+    "ImgBB",
+    "file-manager"
+  ],
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Your bot token, as a string.",
+      "value": ""
+    },
+    "API_ID": {
+      "description": "Get this value from https://my.telegram.org",
+      "value": ""
+    },
+    "API_HASH": {
+      "description": "Get this value from https://my.telegram.org",
+      "value": ""
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "Eco"
+    }
+  }
+}
