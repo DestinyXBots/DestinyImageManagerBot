@@ -111,40 +111,33 @@ def get_next_api_key():
 @bot.on_message(filters.command("start") & filters.incoming & filters.private)
 async def start_handlers(_: Bot, message: Message) -> None:
     """Handles the /start command to provide a welcome message to the user."""
-
-    logger.debug("Recieced /start command from user %s", message.from_user.first_name)
-    await message.reply(
-        text=(
-            f"👋 **Hello {message.from_user.mention}!**\n\n"
-            "✨ Welcome to the **Destiny Image Manager Bot!**\n\n"
-            "With me, you can:\n"
-            "📸 **Upload Photos** → Send me any photo, and I'll upload it to **ImgBB** or **Envs.sh** with a direct shareable link.\n"
-            "📝 **Create Instant View Posts** → Send me text in a simple format, and I’ll create a stylish post on **Graph.org** (Telegraph alternative).\n\n"
-            "📌 **Usage**:\n"
-            "• Send a **photo** directly → Get ImgBB/Envs.sh link.\n"
-            "• Send a **text** in the following format → Get Graph.org post.\n\n"
-            "📝 **Custom Title**:\n"
-            "```txt\n"
-            "Title: {title}\n{content}\n"
-            "```\n\n"
-            "✅ **Example**:\n"
-            "```txt\n"
-            "Title: My First Graph.org Post\n"
-            "This is the content of my first post!\n\n"
-            "Here's a list of what I like:\n"
-            "- Programming 💻\n"
-            "- Reading 📚\n"
-            "- Traveling ✈️\n"
-            "- Music 🎵\n"
-            "```\n\n"
-            "🔗 **About Graph.org**:\n"
-            "Graph.org is a minimalist publishing tool (alternative to Telegra.ph, which is banned in India) that allows you to share beautifully formatted posts with text, images, and more.\n\n"
-            "🖼️ **About ImgBB & Envs.sh**:\n"
-            "- **ImgBB** → Permanent file hosting with fast sharing links.\n"
-            "- **Envs.sh** → Temporary hosting (⚠️ files may be deleted after 30 days).\n\n"
-            "🌟 **Get Started Now!** Just send a photo, document, or formatted text message and let me handle the rest 🚀"
-        ),
-        disable_web_page_preview=True,
+    logger.debug("Received /start command from user %s", message.from_user.first_name)
+    
+    # Upload banner image to ImgBB and replace URL
+    banner_url = "https://i.ibb.co/23WwXfcg/destiny-bot-banner-1767778783703.jpg"
+    
+    caption = (
+        f"👋 **Hello {message.from_user.mention}!**\n\n"
+        "✨ **Welcome to Destiny Image Manager!** ✨\n\n"
+        "🚀 **Features:**\n"
+        "📸 Upload Photos → Permanent ImgBB links\n"
+        "📁 Upload Documents → Any file type\n"
+        "📝 Create Posts → Beautiful Graph.org articles\n"
+        "🔄 Smart Rotation → Multiple API keys\n\n"
+        "📌 **Quick Start:**\n"
+        "1️⃣ Send photo → Get link\n"
+        "2️⃣ Send file → Get download\n"
+        "3️⃣ Send text → Get post\n\n"
+        "📝 **Post Format:**\n"
+        "```\nTitle: Your Title\nYour content here...\n```\n\n"
+        "☁️ **Providers:**\n"
+        "✅ ImgBB - Permanent\n"
+        "🌟 Send anything to start! 🚀"
+    )
+    
+    await message.reply_photo(
+        photo=banner_url,
+        caption=caption,
         reply_markup=InlineKeyboardMarkup(
             [
                 [
