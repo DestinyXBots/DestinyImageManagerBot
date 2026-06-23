@@ -114,7 +114,7 @@ async def start_handlers(_: Bot, message: Message) -> None:
     logger.debug("Received /start command from user %s", message.from_user.first_name)
     
     # Upload banner image to ImgBB and replace URL
-    banner_url = "https://i.ibb.co/23WwXfcg/destiny-bot-banner-1767778783703.jpg"
+    banner_url = "https://i.ibb.co/Xr6vzMqx/anime-girl-3840x2160-10025.jpg"
     
     caption = (
         f"👋 **Hello {message.from_user.mention}!**\n\n"
